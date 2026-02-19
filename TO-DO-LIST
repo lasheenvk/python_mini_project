@@ -1,0 +1,100 @@
+def display_menu():
+    print("\nTo-Do List Manager")
+    print("1. View tasks")
+    print("2. Add task")
+    print("3. Mark task as complete")
+    print("4. Delete task")
+    print("5. View completed tasks")
+    print("6. Exit")
+def view_tasks(tasks):
+    if len(tasks) == 0:
+        print("No tasks available.")
+        return
+
+    print("\nTasks:")
+    for i, task in enumerate(tasks, 1):
+        print(i, ".", task)
+
+def add_task(tasks):
+    task = input("Enter task: ").strip()
+
+    if task == "":
+        print("Task cannot be empty.")
+    else:
+        tasks.append(task)
+        print("Task added.")
+
+def complete_task(tasks, completed):
+    if not tasks:
+        print("No tasks to complete.")
+        return
+
+    view_tasks(tasks)
+
+    try:
+        num = int(input("Task number: "))
+        if 1 <= num <= len(tasks):
+            done = tasks.pop(num - 1)
+            completed.append(done)
+            print("Task marked complete.")
+        else:
+            print("Invalid number.")
+    except:
+        print("Enter a valid number.")
+
+def delete_task(tasks):
+    if not tasks:
+        print("No tasks to delete.")
+        return
+
+    view_tasks(tasks)
+
+    try:
+        num = int(input("Task number: "))
+        if 1 <= num <= len(tasks):
+            tasks.pop(num - 1)
+            print("Task deleted.")
+        else:
+            print("Invalid number.")
+    except:
+        print("Enter a valid number.")
+
+def view_completed(completed):
+    if not completed:
+        print("No completed tasks.")
+        return
+
+    print("\nCompleted:")
+    for i, task in enumerate(completed, 1):
+        print(i, ".", task)
+
+def main():
+    tasks = []
+    completed = []
+
+    while True:
+        display_menu()
+        choice = input("Choose option: ")
+
+        if choice == "1":
+            view_tasks(tasks)
+
+        elif choice == "2":
+            add_task(tasks)
+        elif choice == "3":
+            complete_task(tasks, completed)
+
+        elif choice == "4":
+            delete_task(tasks)
+
+        elif choice == "5":
+            view_completed(completed)
+
+        elif choice == "6":
+            print("Goodbye.")
+            break
+        else:
+            print("Invalid choice.")
+
+            
+if __name__ == "__main__": main()
