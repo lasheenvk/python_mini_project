@@ -1,0 +1,53 @@
+import streamlit as st
+
+st.set_page_config(page_title="To-Do Manager", page_icon="✅")
+
+st.title("To-Do List Manager")
+
+if "tasks" not in st.session_state:
+    st.session_state.tasks = []
+
+if "completed" not in st.session_state:
+    st.session_state.completed = []
+
+st.subheader("📋 Pending Tasks")
+
+if st.session_state.tasks:
+    for i, task in enumerate(st.session_state.tasks):
+        col1, col2, col3 = st.columns([6,2,2])
+
+        with col1:
+            st.write(f"{i+1}. {task}")
+
+        with col2:
+            if st.button("Complete", key=f"c{i}"):
+                done = st.session_state.tasks.pop(i)
+                st.session_state.completed.append(done)
+                st.rerun()
+
+        with col3:
+            if st.button("Delete", key=f"d{i}"):
+                st.session_state.tasks.pop(i)
+                st.rerun()
+else:
+    st.info("No tasks available")
+
+st.subheader("➕ Add New Task")
+
+new_task = st.text_input("Enter task")
+
+if st.button("Add Task"):
+    if new_task.strip() == "":
+        st.warning("Task cannot be empty")
+    else:
+        st.session_state.tasks.append(new_task)
+        st.success("Task added")
+        st.rerun()
+
+st.subheader("✅ Completed Tasks")
+
+if st.session_state.completed:
+    for i, t in enumerate(st.session_state.completed,1):
+        st.write(f"{i}. {t}")
+else:
+    st.info("No completed tasks")
